@@ -1,6 +1,7 @@
 For more information about the structure of what is possible with the Minecraft helpers, please head over to [the injector wiki](https://github.com/dieterblancke/endoy-helpers/wiki/Injectors).
 
 # Spigot
+Below you can find how to initialize a plugin on Spigot servers:
 ```java
     @Override
     public void onEnable()
@@ -10,6 +11,7 @@ For more information about the structure of what is possible with the Minecraft 
 ```
 
 # BungeeCord
+Below you can find how to initialize a plugin on BungeeCord servers:
 ```java
     @Override
     public void onEnable()
@@ -19,8 +21,7 @@ For more information about the structure of what is possible with the Minecraft 
 ```
 
 # Velocity
-To initialize a plugin on Velocity servers, you must use the following code in your `ProxyInitializeEvent`:
-
+Below you can find how to initialize a plugin on Velocity servers:
 ```java
     private final ProxyServer proxyServer;
     private final File dataFolder;

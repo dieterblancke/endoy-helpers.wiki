@@ -78,6 +78,30 @@ public TestClass( @Value( path = "testing" ) String test )
 }
 ```
 
+# Tasks
+Similarly to Spring, it's possible to register a one-off or repeating task using the `@Task` annotation. This annotation can be added to methods, **please do note that these methods should be inside one of the injectable components**. If they are not, they will be ignored.
+
+It's possible to run tasks by using either a cron or a fixed and/or initial delay with a timeunit. Cron expressions are parsed using the spring syntax, of which you can find more information on [their javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/CronExpression.html#parse(java.lang.String)).
+
+For more info, see some examples below:
+```java
+@Task( cron = "0 0 * * * *" ) // runs a task at minute 0, second 0 of every hour of every day of the month of every month of the year and of every day of the week (see javadoc above for explanation)
+void idkwhattocallit()
+{
+    // do stuff
+}
+```
+
+```java
+@Task( initialDelay = 1, fixedDelay = 5, timeUnit = TimeUnit.MINUTES, async = true ) // runs a task 1 minute after startup and repeats it every 5 minutes after that (asynchronously, see note below for more info about that)
+void idkwhattocallit()
+{
+    // do stuff
+}
+```
+
+Note: _Tasks can be set to run asynchronously by using the `async` flag, though this only really has effect in Spigot-based servers since it always runs asynchronously on VelocityPowered and BungeeCord servers._
+
 # Conditionals
 It's also possible to conditionally load in injectables, currently it's only supported to have a conditonal based off of a configuration property          like the following:
 

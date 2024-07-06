@@ -1,5 +1,3 @@
-# Endoy Helpers
-
 Currently this library consists of helpers for:
 - BungeeCord plugins
 - VelocityPowered plugins

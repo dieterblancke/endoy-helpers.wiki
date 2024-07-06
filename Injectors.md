@@ -85,7 +85,8 @@ It's possible to run tasks by using either a cron or a fixed and/or initial dela
 
 For more info, see some examples below:
 ```java
-@Task( cron = "0 0 * * * *" ) // runs a task at minute 0, second 0 of every hour of every day of the month of every month of the year and of every day of the week (see javadoc above for explanation)
+// runs a task at minute 0, second 0 of every hour of every day of the month of every month of the year and of every day of the week (see javadoc above for explanation)
+@Task( cron = "0 0 * * * *" )
 void idkwhattocallit()
 {
     // do stuff
@@ -93,7 +94,8 @@ void idkwhattocallit()
 ```
 
 ```java
-@Task( initialDelay = 1, fixedDelay = 5, timeUnit = TimeUnit.MINUTES, async = true ) // runs a task 1 minute after startup and repeats it every 5 minutes after that (asynchronously, see note below for more info about that)
+// runs a task 1 minute after startup and repeats it every 5 minutes after that (asynchronously, see note below for more info about that)
+@Task( initialDelay = 1, fixedDelay = 5, timeUnit = TimeUnit.MINUTES, async = true )
 void idkwhattocallit()
 {
     // do stuff

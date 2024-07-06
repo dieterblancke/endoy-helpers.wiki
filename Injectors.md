@@ -107,6 +107,8 @@ Note: _Tasks can be set to run asynchronously by using the `async` flag, though 
 # Listeners
 By adding the `@Listeners` annotation to a class, we will automatically create an instance of the class and register any listeners that are inside it, nothing more, nothing less 😅.
 
+_Please be aware that the methods inside of the listener should still be annotated using their respective annotations (such as `@EventHandler` or `@Subscribe`), or else they will not work._
+
 
 # Conditionals
 It's also possible to conditionally load in injectables, currently it's only supported to have a conditonal based off of a configuration property          like the following:

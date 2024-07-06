@@ -104,6 +104,10 @@ void idkwhattocallit()
 
 Note: _Tasks can be set to run asynchronously by using the `async` flag, though this only really has effect in Spigot-based servers since it always runs asynchronously on VelocityPowered and BungeeCord servers._
 
+# Listeners
+By adding the `@Listeners` annotation to a class, we will automatically create an instance of the class and register any listeners that are inside it, nothing more, nothing less 😅.
+
+
 # Conditionals
 It's also possible to conditionally load in injectables, currently it's only supported to have a conditonal based off of a configuration property          like the following:
 

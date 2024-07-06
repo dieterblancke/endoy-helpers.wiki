@@ -19,7 +19,7 @@ These can request a class to be injected in two ways:
 @Inject could be used to create what is known as "circular dependencies", where two services import each other, this is not possible to achieve using constructor injection and will result in an exception being thrown.
 
 
-# @PostConstruct
+# PostConstruct
 Each injectable class can have methods that are annotated with @PostConstruct _(these methods are required to have 0 parameters)_, these will be executed after all injectable types have been injected (so after the @Inject fields have been injected) AND after configuration properties have been injected.
 
 This could be useful to run some one-time logic that is specific to the class you are in and should be ran on startup, though you could also do this in the constructor.

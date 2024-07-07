@@ -7,6 +7,10 @@ Below you can find how to initialize a plugin on Spigot servers:
     public void onEnable()
     {
         this.endoyApplication = SpigotEndoyApplication.forPlugin( this );
+        
+        // possibly register custom injections
+        
+        this.endoyApplication.inject();
     }
 ```
 
@@ -17,6 +21,10 @@ Below you can find how to initialize a plugin on BungeeCord servers:
     public void onEnable()
     {
         this.endoyApplication = BungeeEndoyApplication.forPlugin( this );
+        
+        // possibly register custom injections
+        
+        this.endoyApplication.inject();
     }
 ```
 
@@ -38,6 +46,10 @@ Below you can find how to initialize a plugin on Velocity servers:
     @Subscribe
     public void onProxyInitialization( ProxyInitializeEvent event )
     {
-        thisendoyApplication = VelocityEndoyApplication.forPlugin( this, this.proxyServer, this.dataFolder );
+        this.endoyApplication = VelocityEndoyApplication.forPlugin( this, this.proxyServer, this.dataFolder );
+        
+        // possibly register custom injections
+        
+        this.endoyApplication.inject();
     }
 ```

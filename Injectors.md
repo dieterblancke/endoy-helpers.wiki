@@ -134,3 +134,6 @@ It's also possible to set the `matchIfMissing` flag to true (default is false), 
 It's possible to manually register classes to be up for injection by using the `registerInjectable` method on the Injector.
 
 You can access the injector through the `getInjector` method on your `EndoyApplication` instance or by injecting it into an injectable (Component for example).
+
+
+**It is important to do this BEFORE calling the inject method of the EndoyApplication instance, else it will not recognise your custom classes as injectables.**

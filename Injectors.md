@@ -83,11 +83,13 @@ Similarly to Spring, it's possible to register a one-off or repeating task using
 
 It's possible to run tasks by using either a cron or a fixed and/or initial delay with a timeunit. Cron expressions are parsed using the spring syntax, of which you can find more information on [their javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/support/CronExpression.html#parse(java.lang.String)).
 
+**Task methods must be public! Otherwise an exception will occur.**
+
 For more info, see some examples below:
 ```java
 // runs a task at minute 0, second 0 of every hour of every day of the month of every month of the year and of every day of the week (see javadoc above for explanation)
 @Task( cron = "0 0 * * * *" )
-void idkwhattocallit()
+public void idkwhattocallit()
 {
     // do stuff
 }
@@ -96,13 +98,14 @@ void idkwhattocallit()
 ```java
 // runs a task 1 minute after startup and repeats it every 5 minutes after that (asynchronously, see note below for more info about that)
 @Task( initialDelay = 1, fixedDelay = 5, timeUnit = TimeUnit.MINUTES, async = true )
-void idkwhattocallit()
+public void idkwhattocallit()
 {
     // do stuff
 }
 ```
 
 Note: _Tasks can be set to run asynchronously by using the `async` flag, though this only really has effect in Spigot-based servers since it always runs asynchronously on VelocityPowered and BungeeCord servers._
+
 
 # Listeners
 By adding the `@Listeners` annotation to a class, we will automatically create an instance of the class and register any listeners that are inside it, nothing more, nothing less 😅.

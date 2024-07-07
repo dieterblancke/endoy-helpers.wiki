@@ -125,3 +125,9 @@ public class MyManager
 By default, the `ConditionalOnConfigProperty` annotation will go to the `config.yml` file and use `YAML`, though these can be changed by setting the `filePath` and `fileType` options respectively.
 
 It's also possible to set the `matchIfMissing` flag to true (default is false), this means that this injectable will be loaded if either the configuration file does not exist or the property does not exist inside the configuration file.
+
+
+# Manually registering injectables
+It's possible to manually register classes to be up for injection by using the `registerInjectable` method on the Injector.
+
+You can access the injector through the `getInjector` method on your `EndoyApplication` instance or by injecting it into an injectable (Component for example).
